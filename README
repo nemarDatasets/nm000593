@@ -1,0 +1,41 @@
+# iEEG during the multi-source interference task (MSIT) with and without stimulation (Basu, Zenodo datasets 1 and 2) - PRIVATE NEMAR COPY, DERIVATIVE
+
+Private NEMAR copy of Zenodo record 10.5281/zenodo.5083120 and 10.5281/zenodo.5085197; do not publish. The record is openly released under the licence quoted below; this copy was deposited as a PRIVATE, never-published NEMAR dataset by decision of Bruno Aristimunha (October 2026: "push everything to nemar private"). Publication, release or any change of visibility is not authorised for this copy.
+
+## Source and licence
+- Zenodo: Ishita Basu, "Intracranial EEG dataset 1" (doi:10.5281/zenodo.5083120) and "Intracranial EEG dataset 2"
+  (doi:10.5281/zenodo.5085197), 2021. Licence stated by both records: "Creative Commons Attribution 4.0 International"
+  (CC-BY-4.0).
+- Record text (dataset 1): "This dataset contains fieldtrip format intracranial EEG data recorded from patients with
+  intractable epilepsy while they performed a multisource interference task (MSIT). Some of the patients received electrical
+  stimulation during some of the MSIT trials. This dataset is used in the publication at:
+  https://www.biorxiv.org/content/10.1101/2020.04.24.059964v1.full". Dataset 2: "All the datasets here have some
+  stimulation during performance of a multisource interference task (MSIT)."
+- The two records hold different runs of the same patients (e.g. P14, P15 and P17 have no-stimulation runs in dataset 1 and
+  stimulation runs in dataset 2), so they are deposited together as one dataset.
+
+## Why this is a DERIVATIVE dataset
+The release has only the authors' bipolar re-referenced, trial-aligned FieldTrip structures (6 s trials, -1.999 s to +4.0 s
+around image presentation, 1000 Hz, float64), not the continuous recordings. Consecutive trials overlap in the original
+recording (see `release_recording_time`), so the concatenated runs repeat those overlapping samples. 10 trials
+are entirely NaN in the release (their sampleinfo is NaN too); they are kept as released.
+
+## Contents
+- 21 patients (`sub-PNN` = release `PN`), 43 runs, 8912 trials, 14.85 h of concatenated
+  epochs. In the 24 runs whose `ft_data3.sampleinfo` gives the trial positions, the 10.57 h of epochs cover 6.74 h of
+  distinct recording time once overlaps are merged.
+- `acq-nostim` / `acq-stim` and `run-N` come from the release file names (NoStimN / StimN); patient P20's first no-stimulation
+  run is split in the release into `Blocks12` and `Block3` files (`acq-nostimblocks12`, `acq-nostimblock3`).
+- Channels: bipolar pairs named after the release field ChannelPairNamesBank1/2 (e.g. `LA_01-LA_02`); the release does not give
+  units, so `units` is `n/a`. Channel type is written as SEEG; the release does not say per channel whether a contact is a
+  depth or surface contact. The pair named in the release field `ch_ictal` is noted in channels.tsv.
+- Values: float32 (each value equals the float32 cast of the release float64 value, checked for every trial; the largest
+  relative difference to float64 is in code/conversion_report.json). The release MAT files are kept unchanged in
+  `sourcedata/zenodo-5083120/` and `sourcedata/zenodo-5085197/` (only the MAT text-header creation day set to 01) for full
+  precision, together with every other release field (behaviour matrices, `ParcellationValues`, `TIME1`, etc.).
+- `events.tsv`: one `epoch` row per trial, an `image_onset` row at time zero carrying all columns of the release
+  behaviour/timing table of that file (`TrialAlignedMat1`, else `TrialDet`, else `MatrixBeh`: conditions, conflict,
+  stimulation, NEV times, response), a `response` row at image onset + 'Reaction time NEV' and a `stimulation` row at
+  'Stim onset NEV' when they fall inside the epoch.
+- `sourcedata/zenodo-5083120/Behavior_Stim_Subjects.mat` (+ `.tsv`): the release behaviour table of the stimulation patients.
+- Electrodes: contact names from the pair labels, no coordinates (x, y, z = n/a).

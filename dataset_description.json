@@ -1,0 +1,35 @@
+{
+  "Name": "Intracranial EEG during the multi-source interference task with and without stimulation, datasets 1 and 2 (Basu et al.) - private NEMAR copy, derivative",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "derivative",
+  "License": "CC-BY-4.0",
+  "Authors": [
+    "Ishita Basu"
+  ],
+  "HowToAcknowledge": "Cite the Zenodo records doi:10.5281/zenodo.5083120 and doi:10.5281/zenodo.5085197 (Basu, 'Intracranial EEG dataset 1' and '2', 2021) and the publication they accompany: bioRxiv doi:10.1101/2020.04.24.059964.",
+  "ReferencesAndLinks": [
+    "https://doi.org/10.5281/zenodo.5083120",
+    "https://doi.org/10.5281/zenodo.5085197",
+    "https://www.biorxiv.org/content/10.1101/2020.04.24.059964v1.full"
+  ],
+  "SourceDatasets": [
+    {
+      "DOI": "doi:10.5281/zenodo.5083120",
+      "URL": "https://zenodo.org/records/5083120"
+    },
+    {
+      "DOI": "doi:10.5281/zenodo.5085197",
+      "URL": "https://zenodo.org/records/5085197"
+    }
+  ],
+  "GeneratedBy": [
+    {
+      "Name": "Authors' FieldTrip export",
+      "Description": "Bipolar re-referenced, trial-aligned (to image presentation) FieldTrip structures (ft_data3), 1000 Hz, float64, as released."
+    },
+    {
+      "Name": "dep1023_conv.py",
+      "Description": "Trials concatenated per release file into BrainVision float32 runs; release MAT files kept in sourcedata/ for full float64 precision. Code in code/."
+    }
+  ]
+}

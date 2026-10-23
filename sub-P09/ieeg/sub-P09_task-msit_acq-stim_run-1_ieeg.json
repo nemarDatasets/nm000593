@@ -1,0 +1,15 @@
+{
+  "TaskName": "msit",
+  "TaskDescription": "Multi-source interference task (MSIT); in stimulation runs some trials or blocks were delivered with intracranial electrical stimulation (Basu et al.; release file names Stim/NoStim)",
+  "SamplingFrequency": 1000.0,
+  "PowerLineFrequency": 60,
+  "SoftwareFilters": "n/a",
+  "iEEGReference": "bipolar between neighbouring contacts (release ChannelPairNamesBank1/2)",
+  "iEEGGround": "n/a",
+  "iEEGPlacementScheme": "intracranial electrodes implanted for epilepsy surgical evaluation (release record); contact type (depth or surface) not stated per channel",
+  "SEEGChannelCount": 156,
+  "ECOGChannelCount": 0,
+  "RecordingType": "epoched",
+  "EpochLength": 6.0,
+  "RecordingDuration": 2478.0
+}

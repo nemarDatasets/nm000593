@@ -1,0 +1,8 @@
+{
+  "release_id": {
+    "Description": "Patient code in the release file names (P<n>)"
+  },
+  "runs": {
+    "Description": "acq labels of this patient's runs (nostim / stim, from the release file names)"
+  }
+}

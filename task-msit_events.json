@@ -1,0 +1,144 @@
+{
+  "trial_type": {
+    "Levels": {
+      "epoch": "one release trial (cell of ft_data3.trial)",
+      "image_onset": "sample where the release trial time vector is 0 (trials are aligned to image presentation)",
+      "response": "image onset + 'Reaction time NEV' (only when inside the epoch)",
+      "stimulation": "'Stim onset NEV' relative to 'Image Onset NEV' (only when inside the epoch); duration = Stim offset - Stim onset"
+    }
+  },
+  "epoch": {
+    "Description": "1-based trial index in the release struct"
+  },
+  "release_time": {
+    "Description": "release trial time (s) at the event: the first sample of the trial for epoch rows; for response/stimulation rows the latency after image onset",
+    "Units": "s"
+  },
+  "release_recording_time": {
+    "Description": "ft_data3.sampleinfo start of the trial (epoch rows) or image onset (image_onset rows), in seconds of the original recording as given by the release",
+    "Units": "s"
+  },
+  "sample": {
+    "Description": "0-based sample in the concatenated run"
+  },
+  "trial_number": {
+    "Description": "release behaviour/timing table column 'Trial number' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "fixation_onset_nev": {
+    "Description": "release behaviour/timing table column 'Fixation Onset NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "image_onset_nev": {
+    "Description": "release behaviour/timing table column 'Image Onset NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "stim_on_off_nev": {
+    "Description": "release behaviour/timing table column 'Stim on/off NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "stim_onset_nev": {
+    "Description": "release behaviour/timing table column 'Stim onset NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "stim_offset_nev": {
+    "Description": "release behaviour/timing table column 'Stim offset NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "response_value_nev": {
+    "Description": "release behaviour/timing table column 'Response value NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "reaction_onset_nev": {
+    "Description": "release behaviour/timing table column 'Reaction onset NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "congruent_value_nev": {
+    "Description": "release behaviour/timing table column 'Congruent Value NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "valence_value_nev": {
+    "Description": "release behaviour/timing table column 'Valence Value NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "reaction_time_nev": {
+    "Description": "release behaviour/timing table column 'Reaction time NEV' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "trialnum": {
+    "Description": "release behaviour/timing table column 'TrialNum' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "condition": {
+    "Description": "release behaviour/timing table column 'Condition' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "conflict": {
+    "Description": "release behaviour/timing table column 'Conflict' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "stimulation": {
+    "Description": "release behaviour/timing table column 'Stimulation' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "stimuli": {
+    "Description": "release behaviour/timing table column 'Stimuli' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "correct": {
+    "Description": "release behaviour/timing table column 'Correct' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "isi": {
+    "Description": "release behaviour/timing table column 'ISI' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "fixstimtime": {
+    "Description": "release behaviour/timing table column 'FixStimTime' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "fixstimlength": {
+    "Description": "release behaviour/timing table column 'FixStimLength' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "numstimtime": {
+    "Description": "release behaviour/timing table column 'NumStimTime' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "numstimlength": {
+    "Description": "release behaviour/timing table column 'NumStimLength' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "respstimtime": {
+    "Description": "release behaviour/timing table column 'RespStimTime' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "respstimlength": {
+    "Description": "release behaviour/timing table column 'RespStimLength' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "responsekey": {
+    "Description": "release behaviour/timing table column 'ResponseKey' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "responseaccuracy": {
+    "Description": "release behaviour/timing table column 'ResponseAccuracy' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "numstimonset": {
+    "Description": "release behaviour/timing table column 'NumStimOnset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "numstimoffset": {
+    "Description": "release behaviour/timing table column 'NumStimOffset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "respstimonset": {
+    "Description": "release behaviour/timing table column 'RespStimOnset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "respstimoffset": {
+    "Description": "release behaviour/timing table column 'RespStimOffset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "fixonset": {
+    "Description": "release behaviour/timing table column 'FixOnset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "numonset": {
+    "Description": "release behaviour/timing table column 'NumOnset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "responseonset": {
+    "Description": "release behaviour/timing table column 'ResponseOnset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "responsetime": {
+    "Description": "release behaviour/timing table column 'ResponseTime' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "responseuncertainty": {
+    "Description": "release behaviour/timing table column 'ResponseUncertainty' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "trial": {
+    "Description": "release behaviour/timing table column 'Trial' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "fixstimonset": {
+    "Description": "release behaviour/timing table column 'FixStimOnset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "fixstimoffset": {
+    "Description": "release behaviour/timing table column 'FixStimOffset' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "trialnum_ft": {
+    "Description": "release behaviour/timing table column 'TrialNum (FT)' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
+  },
+  "trial_number_nev": {
+    "Description": "release behaviour/timing table column 'Trial number(NEV)' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  }
+}
