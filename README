@@ -39,3 +39,12 @@ are entirely NaN in the release (their sampleinfo is NaN too); they are kept as 
   'Stim onset NEV' when they fall inside the epoch.
 - `sourcedata/zenodo-5083120/Behavior_Stim_Subjects.mat` (+ `.tsv`): the release behaviour table of the stimulation patients.
 - Electrodes: contact names from the pair labels, no coordinates (x, y, z = n/a).
+
+## Review notes (Julien Gadonneix report, Oct 2026)
+
+Release properties found in Julien Gadonneix's review, checked in this copy and kept as released:
+- P14 NoStim1: the release behaviour header names 35 of its 37 columns, so the columns cannot be assigned; its events.tsv has the
+  `epoch`/`image_onset` rows only (7 columns, no behaviour columns or response rows).
+- P3-P7 code the condition as 0/1 instead of 1/2 as in the other patients (release values kept).
+- P18 NoStim1 holds 135 `stimulation` rows although the file name says no stimulation; P19 NoStim1 has 67 trials with an empty
+  behaviour log; 10 trials in 8 sessions are all NaN (no image onset logged; see above).
