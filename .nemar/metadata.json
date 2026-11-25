@@ -1,9 +1,38 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
+  "title": "Intracranial EEG during the multi-source interference task",
+  "description": "Intracranial EEG (bipolar re-referenced, trial-aligned) recorded from 21 patients with intractable epilepsy while they performed the multi-source interference task (MSIT), with and without electrical stimulation on some trials. The dataset contains 43 runs and 8912 six-second trials aligned to image presentation at 1000 Hz. It is a BIDS derivative of two Zenodo releases and supports research on cognitive control and closed-loop neural stimulation.",
+  "methods_description": "Patients with intractable epilepsy performed the multi-source interference task while intracranial EEG was recorded; some trials included electrical stimulation. Released FieldTrip structures (bipolar re-referenced, 6 s trials from -1.999 to +4.0 s around image onset, 1000 Hz) were concatenated per file into BrainVision runs, with events derived from the release behaviour tables.",
+  "license": "CC-BY-4.0",
+  "dataset_type": "derivative",
   "authors": {
-    "Ishita Basu": {}
+    "Ishita Basu": {
+      "orcid": "0000-0003-1550-8643"
+    }
   },
+  "keywords": [
+    {
+      "term": "intracranial EEG"
+    },
+    {
+      "term": "stereoelectroencephalography"
+    },
+    {
+      "term": "multi-source interference task"
+    },
+    {
+      "term": "cognitive control"
+    },
+    {
+      "term": "electrical stimulation"
+    },
+    {
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    }
+  ],
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.5083120",
@@ -28,17 +57,19 @@
     {
       "identifier": "10.1101/2020.04.24.059964",
       "identifier_type": "DOI",
+      "relation_type": "References"
+    },
+    {
+      "identifier": "10.1038/s41551-021-00804-y",
+      "identifier_type": "DOI",
       "relation_type": "IsDescribedBy"
     }
   ],
-  "title": "Intracranial EEG during the multi-source interference task",
-  "license": "CC-BY-4.0",
-  "dataset_type": "derivative",
   "resource_type_general": "Dataset",
+  "resource_type_specific": "iEEG Dataset",
   "modalities": [
     "ieeg"
   ],
-  "resource_type_specific": "iEEG Dataset",
   "sizes": [
     "85.91 GB (130 files)"
   ],
@@ -46,31 +77,12 @@
     ".eeg",
     ".json",
     ".mat",
+    ".md",
     ".py",
     ".tsv",
     ".vhdr",
-    ".vmrk"
+    ".vmrk",
+    ".yml"
   ],
-  "description": "Intracranial EEG recorded from 21 patients with intractable epilepsy performing the multi-source interference task (MSIT), with and without electrical stimulation during some trials. This derivative combines two Zenodo releases (datasets 1 and 2) containing bipolar re-referenced, trial-aligned FieldTrip structures (1000 Hz, -1.999 to +4.0 s around image presentation). It has been converted to BIDS with behavioural and timing events.",
-  "methods_description": "Intracranial EEG was recorded from patients with intractable epilepsy during the MSIT, with electrical stimulation delivered on some trials. The released data are bipolar re-referenced, 6 s trials aligned to image presentation at 1000 Hz. Trials were concatenated per release file into BrainVision float32 runs, and the original MAT files were kept in sourcedata.",
-  "keywords": [
-    {
-      "term": "intracranial EEG"
-    },
-    {
-      "term": "multi-source interference task"
-    },
-    {
-      "term": "electrical stimulation"
-    },
-    {
-      "term": "Epilepsy",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "cognitive control"
-    }
-  ],
-  "source_hash": "d020f0cc0981aaf3a09fb7c7adc635514b603a9ed0313e73d29d190f721b77b5"
+  "source_hash": "068a074a28cc716dae3071b14c89d790d6c61a115e46192118af5da455125401"
 }
