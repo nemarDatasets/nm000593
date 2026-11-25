@@ -1,5 +1,5 @@
 {
-  "Name": "Intracranial EEG during the multi-source interference task with and without stimulation, datasets 1 and 2 (Basu et al.) - private NEMAR copy, derivative",
+  "Name": "Intracranial EEG during the multi-source interference task",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
@@ -10,7 +10,8 @@
   "ReferencesAndLinks": [
     "https://doi.org/10.5281/zenodo.5083120",
     "https://doi.org/10.5281/zenodo.5085197",
-    "https://www.biorxiv.org/content/10.1101/2020.04.24.059964v1.full"
+    "https://www.biorxiv.org/content/10.1101/2020.04.24.059964v1.full",
+    "https://doi.org/10.1038/s41551-021-00804-y"
   ],
   "SourceDatasets": [
     {
@@ -31,5 +32,9 @@
       "Name": "dep1023_conv.py",
       "Description": "Trials concatenated per release file into BrainVision float32 runs; release MAT files kept in sourcedata/ for full float64 precision. Code in code/."
     }
+  ],
+  "Version": "1.0.1",
+  "EthicsApprovals": [
+    "Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584)."
   ]
 }

@@ -48,3 +48,7 @@ Release properties found in Julien Gadonneix's review, checked in this copy and 
 - P3-P7 code the condition as 0/1 instead of 1/2 as in the other patients (release values kept).
 - P18 NoStim1 holds 135 `stimulation` rows although the file name says no stimulation; P19 NoStim1 has 67 trials with an empty
   behaviour log; 10 trials in 8 sessions are all NaN (no image onset logged; see above).
+
+## Ethics
+
+Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584).
