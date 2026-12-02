@@ -1,5 +1,5 @@
 {
-  "Name": "Intracranial EEG during the multi-source interference task",
+  "Name": "iEEG during the multi-source interference task (MSIT) with and without stimulation (Basu, Zenodo datasets 1 and 2) - DERIVATIVE",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
@@ -15,11 +15,11 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "doi:10.5281/zenodo.5083120",
+      "DOI": "10.5281/zenodo.5083120",
       "URL": "https://zenodo.org/records/5083120"
     },
     {
-      "DOI": "doi:10.5281/zenodo.5085197",
+      "DOI": "10.5281/zenodo.5085197",
       "URL": "https://zenodo.org/records/5085197"
     }
   ],
@@ -33,7 +33,7 @@
       "Description": "Trials concatenated per release file into BrainVision float32 runs; release MAT files kept in sourcedata/ for full float64 precision. Code in code/."
     }
   ],
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "EthicsApprovals": [
     "Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584)."
   ]

@@ -2,6 +2,11 @@
 
 NEMAR BIDS release of Zenodo record 10.5281/zenodo.5083120 and 10.5281/zenodo.5085197. The record is openly released under the licence quoted below.
 
+
+## Citation and contact
+
+Ishita Basu. "iEEG during the multi-source interference task (MSIT) with and without stimulation (Basu, Zenodo datasets 1 and 2) - DERIVATIVE". https://zenodo.org/records/5083120. This deposit is a signal-identical BIDS conversion of that release.
+
 ## Source and licence
 - Zenodo: Ishita Basu, "Intracranial EEG dataset 1" (doi:10.5281/zenodo.5083120) and "Intracranial EEG dataset 2"
   (doi:10.5281/zenodo.5085197), 2021. Licence stated by both records: "Creative Commons Attribution 4.0 International"
@@ -52,3 +57,12 @@ Release properties found in Julien Gadonneix's review, checked in this copy and 
 ## Ethics
 
 Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584).
+
+## Licence and ethics status (2026-12-02)
+
+- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Ethics approvals recorded in dataset_description.json: Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584)..
+
+## At a glance
+
+- 21 participant(s); task(s): msit (conversion is signal-identical; details in Conversion below).
