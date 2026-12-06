@@ -33,7 +33,7 @@
       "Description": "Trials concatenated per release file into BrainVision float32 runs; release MAT files kept in sourcedata/ for full float64 precision. Code in code/."
     }
   ],
-  "Version": "1.0.2",
+  "Version": "1.0.3",
   "EthicsApprovals": [
     "Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584)."
   ]

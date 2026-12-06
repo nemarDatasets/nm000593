@@ -5,7 +5,9 @@
       "image_onset": "sample where the release trial time vector is 0 (trials are aligned to image presentation)",
       "response": "image onset + 'Reaction time NEV' (only when inside the epoch)",
       "stimulation": "'Stim onset NEV' relative to 'Image Onset NEV' (only when inside the epoch); duration = Stim offset - Stim onset"
-    }
+    },
+    "LongName": "Event category",
+    "Description": "Primary categorisation of each event: the name or label of the event as stored in the source marker or annotation."
   },
   "epoch": {
     "Description": "1-based trial index in the release struct"
@@ -19,7 +21,8 @@
     "Units": "s"
   },
   "sample": {
-    "Description": "0-based sample in the concatenated run"
+    "Description": "0-based sample in the concatenated run",
+    "LongName": "Event sample"
   },
   "trial_number": {
     "Description": "release behaviour/timing table column 'Trial number' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable"
@@ -140,5 +143,15 @@
   },
   "trial_number_nev": {
     "Description": "release behaviour/timing table column 'Trial number(NEV)' (per run the first consistent of TrialAlignedMat1 / TrialDet / MatrixBeh with its header list; which one is in code/conversion_report.json, events_table), filled on image_onset rows; -1 in the release means not applicable; NEV times are seconds in the original recording"
+  },
+  "duration": {
+    "LongName": "Event duration",
+    "Description": "Duration of the event (measured from onset) in seconds. Must be zero, positive, or n/a if unavailable. A zero value indicates an impulse event.",
+    "Units": "s"
+  },
+  "onset": {
+    "LongName": "Event onset",
+    "Description": "Onset (in seconds) of the event, measured from the beginning of the acquisition of the first data point stored in the corresponding recording file. Negative onsets account for events before the first stored data point.",
+    "Units": "s"
   }
 }

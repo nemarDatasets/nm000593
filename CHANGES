@@ -1,3 +1,6 @@
+1.0.3 2026-12-06
+  - events.json: column descriptions added (enrich_events).
+
 1.0.2 2026-12-02
   - Enrichment: Name 'Intracranial EEG during the multi-source interference task' -> author title.
   - Enrichment: SourceDatasets DOI bare.
