@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "iEEG during the multi-source interference task (MSIT) with and without stimulation (Basu, Zenodo datasets 1 and 2) - DERIVATIVE",
-  "description": "Intracranial EEG (stereo-EEG/ECoG) recordings from 21 patients with intractable epilepsy performing the multi-source interference task (MSIT), with and without electrical stimulation during some trials. This BIDS derivative contains bipolar re-referenced, trial-aligned epochs (6 s, 1000 Hz) converted from two Zenodo releases, comprising 43 runs and 8912 trials. Original FieldTrip MAT files and behavioral tables are retained in sourcedata.",
-  "methods_description": "Patients with intractable epilepsy performed the MSIT while intracranial EEG was recorded, with electrical stimulation delivered on some trials. The released data are bipolar re-referenced FieldTrip structures aligned to image presentation (-1.999 to +4.0 s, 1000 Hz), concatenated per release file into BrainVision runs stored as float32.",
+  "description": "Intracranial EEG (stereo-EEG) recorded from 21 patients with intractable epilepsy performing the multi-source interference task (MSIT), with and without electrical stimulation during trials. This BIDS derivative converts the authors' bipolar re-referenced, trial-aligned FieldTrip structures (6 s epochs around image presentation, 1000 Hz) from two Zenodo records into BrainVision runs with events describing behavior, stimulation and responses. It supports study of closed-loop enhancement and neural decoding of human cognitive control.",
+  "methods_description": "Patients with intractable epilepsy performed the MSIT while intracranial EEG was recorded, with electrical stimulation delivered on some trials. Data are bipolar re-referenced, trial-aligned epochs (-1.999 to +4.0 s around image onset, 1000 Hz), concatenated per release file into BrainVision float32 runs; original MAT files are retained in sourcedata.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -57,7 +57,7 @@
     {
       "identifier": "10.1101/2020.04.24.059964",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "10.1038/s41551-021-00804-y",
@@ -84,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "761d8735666bafff831d67b7833a18dd7ac9252517f9752939fb3d23049ae500"
+  "source_hash": "5109f11001f1eb70283dfef9f596afb9de40be58a5835d1042d16465cb21f2d7"
 }
