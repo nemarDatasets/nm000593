@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "iEEG during the multi-source interference task (MSIT) with and without stimulation (Basu, Zenodo datasets 1 and 2) - DERIVATIVE",
-  "description": "Intracranial EEG (stereo-EEG) recorded from 21 patients with intractable epilepsy performing the multi-source interference task (MSIT), with and without electrical stimulation during trials. This BIDS derivative converts the authors' bipolar re-referenced, trial-aligned FieldTrip structures (6 s epochs around image presentation, 1000 Hz) from two Zenodo records into BrainVision runs with events describing behavior, stimulation and responses. It supports study of closed-loop enhancement and neural decoding of human cognitive control.",
-  "methods_description": "Patients with intractable epilepsy performed the MSIT while intracranial EEG was recorded, with electrical stimulation delivered on some trials. Data are bipolar re-referenced, trial-aligned epochs (-1.999 to +4.0 s around image onset, 1000 Hz), concatenated per release file into BrainVision float32 runs; original MAT files are retained in sourcedata.",
+  "description": "Intracranial EEG (stereo-EEG contacts, bipolar pairs; the release does not specify depth versus surface contacts) recorded from 21 patients with intractable epilepsy performing the multi-source interference task (MSIT), with and without electrical stimulation on some trials. This BIDS derivative merges two Zenodo releases of bipolar re-referenced, trial-aligned FieldTrip data (1000 Hz, 6 s epochs around image presentation) into 43 runs and 8912 trials. The data accompany a study on closed-loop enhancement and neural decoding of human cognitive control.",
+  "methods_description": "Patients with intractable epilepsy performed the MSIT while intracranial EEG was recorded, with electrical stimulation delivered during some trials. Released data are bipolar re-referenced, trial-aligned epochs (-1.999 to +4.0 s around image onset, 1000 Hz). Trials were concatenated per release file into BrainVision runs with events derived from the release behavioral tables.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -14,6 +14,9 @@
   "keywords": [
     {
       "term": "intracranial EEG"
+    },
+    {
+      "term": "iEEG"
     },
     {
       "term": "multi-source interference task"
@@ -28,9 +31,6 @@
       "term": "Epilepsy",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
-    },
-    {
-      "term": "stereo-EEG"
     }
   ],
   "related_identifiers": [
@@ -75,6 +75,7 @@
   ],
   "formats": [
     ".eeg",
+    ".html",
     ".json",
     ".mat",
     ".md",
@@ -84,5 +85,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "5109f11001f1eb70283dfef9f596afb9de40be58a5835d1042d16465cb21f2d7"
+  "source_hash": "e8b7fdcd7f7c797c14b66663dba9ad999319fdfffff6d4550b8e4770832c19eb"
 }
