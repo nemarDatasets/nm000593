@@ -16,11 +16,13 @@
   "SourceDatasets": [
     {
       "DOI": "10.5281/zenodo.5083120",
-      "URL": "https://zenodo.org/records/5083120"
+      "URL": "https://zenodo.org/records/5083120",
+      "Version": "1"
     },
     {
       "DOI": "10.5281/zenodo.5085197",
-      "URL": "https://zenodo.org/records/5085197"
+      "URL": "https://zenodo.org/records/5085197",
+      "Version": "1"
     }
   ],
   "GeneratedBy": [
