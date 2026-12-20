@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial EEG dataset 1 and Intracranial EEG dataset 2: iEEG during the multi-source interference task (MSIT) with and without stimulation",
-  "description": "Intracranial EEG (stereo-EEG contacts, bipolar pairs; the release does not specify depth versus surface contacts) recorded from 21 patients with intractable epilepsy performing the multi-source interference task (MSIT), with and without electrical stimulation on some trials. This BIDS derivative merges two Zenodo releases of bipolar re-referenced, trial-aligned FieldTrip data (1000 Hz, 6 s epochs around image presentation) into 43 runs and 8912 trials. The data accompany a study on closed-loop enhancement and neural decoding of human cognitive control.",
-  "methods_description": "Patients with intractable epilepsy performed the MSIT while intracranial EEG was recorded, with electrical stimulation delivered during some trials. Released data are bipolar re-referenced, trial-aligned epochs (-1.999 to +4.0 s around image onset, 1000 Hz). Trials were concatenated per release file into BrainVision runs with events derived from the release behavioral tables.",
+  "description": "Intracranial (stereo-EEG) recordings from 21 patients performing the multi-source interference task (MSIT), with and without electrical stimulation. This BIDS derivative converts two Zenodo releases of bipolar re-referenced, trial-aligned FieldTrip data (1000 Hz, 8,912 trials, about 14.85 hours) into BrainVision runs with event annotations. The data accompany a study on closed-loop enhancement and neural decoding of human cognitive control.",
+  "methods_description": "Trials were 6 seconds long (-1.999 to +4.0 s around image presentation), bipolar re-referenced and sampled at 1000 Hz. Trials from each release file were concatenated into BrainVision float32 runs, with the original MAT files retained in sourcedata. Events include epoch, image onset, response and stimulation markers.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -16,7 +16,7 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "iEEG"
+      "term": "stereo-EEG"
     },
     {
       "term": "multi-source interference task"
@@ -25,12 +25,12 @@
       "term": "cognitive control"
     },
     {
-      "term": "electrical stimulation"
+      "term": "Electric Stimulation",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004558"
     },
     {
-      "term": "Epilepsy",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+      "term": "closed-loop stimulation"
     }
   ],
   "related_identifiers": [
@@ -57,7 +57,7 @@
     {
       "identifier": "10.1101/2020.04.24.059964",
       "identifier_type": "DOI",
-      "relation_type": "IsDescribedBy"
+      "relation_type": "References"
     },
     {
       "identifier": "10.1038/s41551-021-00804-y",
@@ -85,5 +85,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "e8b7fdcd7f7c797c14b66663dba9ad999319fdfffff6d4550b8e4770832c19eb"
+  "source_hash": "b5da62e79059daca35cda2be8e0e460b8e54a902d898768405524e95b437739f"
 }
