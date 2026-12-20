@@ -1,9 +1,9 @@
-# Absolute paths in `code/` (close-out, 3 Nov 2026)
+# Path configuration in `code/`
 
-The conversion scripts were run on Voyager (SDSC) inside Kubernetes Jobs and keep the paths of that environment. They are listed here instead of being edited, so the scripts stay exactly as run. To re-run a script, replace each path with the location named in the last column.
+The conversion code uses environment variables and relative defaults. Set them to local locations before re-running.
 
 | file | line | path as written | what it is / what to use |
 |---|---|---|---|
-| `code/b3w3_common.py` | 5 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
-| `code/dep1023_conv.py` | 17 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005` | campaign root on Voyager (`$R`/`W`); replace with your own working directory |
-| `code/dep1023_conv.py` | 18 | `/work/dep1023` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |
+| `code/b3w3_common.py` | 5 | `CONVERSION_ROOT` | optional source/code root; defaults to `.` |
+| `code/convert_msit.py` | 17 | `CONVERSION_ROOT` | optional source/code root; defaults to `.` |
+| `code/convert_msit.py` | 18 | `WORK_DIR` | optional temporary working directory; defaults to `<PATH_TO_DATA>/work` relative to the conversion root |

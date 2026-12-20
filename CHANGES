@@ -1,3 +1,6 @@
+1.0.4	2026-12-20
+  - Gate v3.0 curation: corrected the registered source title, provenance, license, conversion-code name, source inventory, and run/channel documentation.
+
 1.0.3 2026-12-06
   - events.json: column descriptions added (enrich_events).
 

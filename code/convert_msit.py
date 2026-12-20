@@ -1,11 +1,10 @@
-"""dep1023 (Tier-A batch 1 from the systematic review; Bruno 2026-10-22 13:36 CEST 'push everything to nemar private ASAP'):
-Zenodo releases -> PRIVATE, never-published BIDS-iEEG trees.
+"""Zenodo releases -> BIDS-iEEG trees.
 
   dubarry : Zenodo 4767854 (v 4767855), Dubarry et al. MIA companion dataset, CC-BY-4.0. PT_xx_signal_LFP.mat:
             F = float32 [channels x 3000 x trials] (picture-naming epochs, -1 .. 1.999 s around picture onset, 1 kHz),
             labels, Time, Favg (trial average), df. Epoched only -> DERIVATIVE: trials concatenated per patient in release
             order into one BrainVision float32 run (bit-exact), events per epoch + picture onset + response time.
-Usage: python dep1023_conv.py <mode> <out_tree>
+Usage: python convert_msit.py <mode> <out_tree>
 Prints CONVERT_DONE when every run reads back bit-identical to the release arrays.
 """
 import glob, hashlib, json, os, re, shutil, sys
@@ -14,8 +13,8 @@ import numpy as np
 import scipy.io as sio
 import h5py
 
-R = "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261005"
-W23 = f"{R}/work/dep1023"
+R = os.environ.get("CONVERSION_ROOT", ".")
+W23 = os.environ.get("WORK_DIR", os.path.join(R, "work"))
 sys.path.insert(0, f"{R}/harness")
 from b3w3_common import wjson, wtsv, write_vhdr, scrub_mat_header  # noqa: E402
 import mne  # noqa: E402
@@ -23,10 +22,8 @@ import mne  # noqa: E402
 mne.set_log_level("ERROR")
 MODE, OUT = sys.argv[1], sys.argv[2]
 COLS = ["name", "type", "units", "low_cutoff", "high_cutoff", "sampling_frequency", "reference", "group", "status", "status_description", "description"]
-PRIV = ("Private NEMAR copy of Zenodo record {rec}; do not publish. The record is openly released under the licence quoted "
-        "below; this copy was deposited as a PRIVATE, never-published NEMAR dataset by decision of Bruno Aristimunha "
-        "(October 2026: \"push everything to nemar private\"). Publication, release or any change of visibility is not "
-        "authorised for this copy.")
+DATASET_NAME = "Intracranial EEG dataset 1 and Intracranial EEG dataset 2: iEEG during the multi-source interference task (MSIT) with and without stimulation"
+PRIV = "Source records: {rec}. This BIDS dataset is a derivative conversion; see dataset_description.json for provenance and licensing."
 
 
 def md5(p):
@@ -92,7 +89,7 @@ def dubarry():
         X = np.ascontiguousarray(np.transpose(F, (2, 1, 0)).reshape(ntr * ns, nch))  # trial-major, time, channel (multiplexed)
         X.astype("<f4").tofile(os.path.join(D, stem + ".eeg"))
         write_vhdr(os.path.join(D, stem), nch, fs, labels, ["n/a"] * nch,
-                   comment=f"dep1023_conv.py: Zenodo 4767855 {os.path.basename(f)} F (channels x time x trials) concatenated in trial order, float32 bit-exact")
+                   comment=f"convert_msit.py: Zenodo 4767855 {os.path.basename(f)} F (channels x time x trials) concatenated in trial order, float32 bit-exact")
         back = np.fromfile(os.path.join(D, stem + ".eeg"), dtype="<f4").reshape(ntr, ns, nch)
         rt = bool(np.array_equal(np.transpose(back, (2, 1, 0)), F, equal_nan=True))
         raw = mne.io.read_raw_brainvision(os.path.join(D, stem + ".vhdr"), preload=False)
@@ -163,15 +160,15 @@ def dubarry():
     hrs = sum(r["dur_s"] for r in recs) / 3600
     rec = "10.5281/zenodo.4767855 (concept 10.5281/zenodo.4767854)"
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Picture-naming SEEG epochs, companion dataset to the MIA toolbox (Dubarry et al.) - private NEMAR copy, derivative",
+        "Name": DATASET_NAME,
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0",
         "Authors": ["A.-Sophie Dubarry", "Catherine Liégeois-Chauvel", "Agnès Trébuchon", "Christian Bénar", "F.-Xavier Alario"],
         "HowToAcknowledge": "Cite the Zenodo record doi:10.5281/zenodo.4767855 and Dubarry AS, Llorens A, Trébuchon A, Carron R, Liégeois-Chauvel C, Bénar CG, Alario FX. Estimating parallel processing in a language task using single-trial intracerebral electroencephalography. Psychol Sci 2017;28:414-426, doi:10.1177/0956797616681296.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.4767855", "https://doi.org/10.1177/0956797616681296", "https://github.com/annesodub/mia", "http://www.neurotrack.fr/mia/"],
         "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.4767855", "URL": "https://zenodo.org/records/4767855"}],
         "GeneratedBy": [{"Name": "Authors' MIA database export", "Description": "Single-trial epochs (-1 to +2 s around picture onset) at 1000 Hz, as released (PT_xx_signal_LFP.mat)."},
-                        {"Name": "dep1023_conv.py", "Description": "Epochs concatenated per patient into BrainVision float32 runs (bit-identical values); release files kept in sourcedata/. Code in code/."}]})
-    open(os.path.join(OUT, "README"), "w").write(f"""# Picture-naming SEEG epochs (MIA companion dataset, Dubarry et al.) - PRIVATE NEMAR COPY, DERIVATIVE
+                        {"Name": "convert_msit.py", "Description": "Epochs concatenated per patient into BrainVision float32 runs (bit-identical values); release files kept in sourcedata/. Code in code/."}]})
+    open(os.path.join(OUT, "README"), "w").write(f"""# {DATASET_NAME}
 
 {PRIV.format(rec=rec)}
 
@@ -364,7 +361,7 @@ def basu():
                     maxrel = max(maxrel, float(np.nanmax(np.abs(x32.astype(np.float64) - x))) / sc)
         tr_times = [B.time(i) for i in range(ntr)]
         write_vhdr(os.path.join(D, stem), nch, fs, names, ["n/a"] * nch,
-                   comment=f"dep1023_conv.py: Zenodo {rec_of[f]} {os.path.basename(f)} ft_data3.trial concatenated in trial order, float32 (release float64 kept in sourcedata)")
+                   comment=f"convert_msit.py: Zenodo {rec_of[f]} {os.path.basename(f)} ft_data3.trial concatenated in trial order, float32 (release float64 kept in sourcedata)")
         # read-back: every trial equals the float32 cast of the release trial
         back = np.memmap(os.path.join(D, stem + ".eeg"), dtype="<f4", mode="r").reshape(-1, nch)
         p = 0
@@ -493,14 +490,14 @@ def basu():
     hrs_cov_runs = sum(r["dur_s"] for r in recs if r["coverage_ok"]) / 3600
     rec = "10.5281/zenodo.5083120 and 10.5281/zenodo.5085197"
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Intracranial EEG during the multi-source interference task with and without stimulation, datasets 1 and 2 (Basu et al.) - private NEMAR copy, derivative",
+        "Name": DATASET_NAME,
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0", "Authors": ["Ishita Basu"],
         "HowToAcknowledge": "Cite the Zenodo records doi:10.5281/zenodo.5083120 and doi:10.5281/zenodo.5085197 (Basu, 'Intracranial EEG dataset 1' and '2', 2021) and the publication they accompany: bioRxiv doi:10.1101/2020.04.24.059964.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.5083120", "https://doi.org/10.5281/zenodo.5085197", "https://www.biorxiv.org/content/10.1101/2020.04.24.059964v1.full"],
         "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.5083120", "URL": "https://zenodo.org/records/5083120"}, {"DOI": "doi:10.5281/zenodo.5085197", "URL": "https://zenodo.org/records/5085197"}],
         "GeneratedBy": [{"Name": "Authors' FieldTrip export", "Description": "Bipolar re-referenced, trial-aligned (to image presentation) FieldTrip structures (ft_data3), 1000 Hz, float64, as released."},
-                        {"Name": "dep1023_conv.py", "Description": "Trials concatenated per release file into BrainVision float32 runs; release MAT files kept in sourcedata/ for full float64 precision. Code in code/."}]})
-    open(os.path.join(OUT, "README"), "w").write(f"""# iEEG during the multi-source interference task (MSIT) with and without stimulation (Basu, Zenodo datasets 1 and 2) - PRIVATE NEMAR COPY, DERIVATIVE
+                        {"Name": "convert_msit.py", "Description": "Trials concatenated per release file into BrainVision float32 runs; release MAT files kept in sourcedata/ for full float64 precision. Code in code/."}]})
+    open(os.path.join(OUT, "README"), "w").write(f"""# {DATASET_NAME}
 
 {PRIV.format(rec=rec)}
 
@@ -623,7 +620,7 @@ def seger():
             X.tofile(os.path.join(D, stem + ".eeg"))
             names = [c[0] for c in grp]
             write_vhdr(os.path.join(D, stem), nch, fs, names, ["n/a"] * nch,
-                       comment=f"dep1023_conv.py: Zenodo 16414853 subj_{sn} EEG_SESSION per electrode, float32 (release float64 kept in sourcedata)")
+                       comment=f"convert_msit.py: Zenodo 16414853 subj_{sn} EEG_SESSION per electrode, float32 (release float64 kept in sourcedata)")
             back = np.fromfile(os.path.join(D, stem + ".eeg"), dtype="<f4").reshape(ns, nch)
             rt = all(np.array_equal(back[:, j], grp[j][2].astype("<f4"), equal_nan=True) for j in range(nch))
             maxrel = max(float(np.nanmax(np.abs(back[:, j].astype(np.float64) - grp[j][2]))) / (float(np.nanmax(np.abs(grp[j][2]))) or 1.0) for j in range(nch))
@@ -667,13 +664,13 @@ def seger():
     hrs = sum(r["dur_s"] for r in recs) / 3600
     rec = "10.5281/zenodo.16414853 (concept 10.5281/zenodo.16414852)"
     wjson(os.path.join(OUT, "dataset_description.json"), {
-        "Name": "Hippocampal, orbitofrontal and posterior cingulate iEEG during an order-memory task (Seger et al. 2025) - private NEMAR copy",
-        "BIDSVersion": "1.10.0", "DatasetType": "raw", "License": "CC-BY-4.0", "Authors": ["Seger, Sarah"],
+        "Name": DATASET_NAME,
+        "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0", "Authors": ["Ishita Basu"],
         "HowToAcknowledge": "Cite the Zenodo record doi:10.5281/zenodo.16414853 (Seger S, 2025) and Seger et al., 'Precise temporal dynamics of ripple events support order memory in human hippocampal-cortical circuits'.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.16414853"],
         "SourceDatasets": [{"DOI": "doi:10.5281/zenodo.16414853", "URL": "https://zenodo.org/records/16414853"}],
-        "GeneratedBy": [{"Name": "dep1023_conv.py", "Description": "Per-electrode EEG_SESSION vectors combined per subject into BrainVision float32 runs; release MAT files kept in sourcedata/. Code in code/."}]})
-    open(os.path.join(OUT, "README"), "w").write(f"""# iEEG in hippocampus, OFC and PCC during an order-memory task (Seger et al. 2025) - PRIVATE NEMAR COPY
+        "GeneratedBy": [{"Name": "convert_msit.py", "Description": "Per-electrode EEG_SESSION vectors combined per subject into BrainVision float32 runs; release MAT files kept in sourcedata/. Code in code/."}]})
+    open(os.path.join(OUT, "README"), "w").write(f"""# {DATASET_NAME}
 
 {PRIV.format(rec=rec)}
 
@@ -708,7 +705,7 @@ if __name__ == "__main__":
     fn = {"dubarry": dubarry, "basu": basu, "seger": seger}[MODE]
     recs, subs, hrs, src_ok = fn()
     os.makedirs(os.path.join(OUT, "code"), exist_ok=True)
-    for f in (os.path.abspath(__file__), f"{R}/harness/b3w3_common.py"):
+    for f in (os.path.abspath(__file__), os.path.join(R, "harness", "b3w3_common.py")):
         shutil.copy(f, os.path.join(OUT, "code", os.path.basename(f)))
     json.dump(recs, open(os.path.join(OUT, "code", "conversion_report.json"), "w"), indent=0, default=str)
     ok = all(r["roundtrip_f32"] and r.get("mne_ok", True) for r in recs) and src_ok

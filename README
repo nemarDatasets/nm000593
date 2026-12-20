@@ -1,68 +1,141 @@
-# iEEG during the multi-source interference task (MSIT) with and without stimulation (Basu, Zenodo datasets 1 and 2) - DERIVATIVE
+# Intracranial EEG dataset 1 and Intracranial EEG dataset 2: iEEG during the multi-source interference task (MSIT) with and without stimulation
 
-NEMAR BIDS release of Zenodo record 10.5281/zenodo.5083120 and 10.5281/zenodo.5085197. The record is openly released under the licence quoted below.
+NEMAR BIDS derivative generated from the two registered Zenodo version-1 records. The source records and the converted portions are listed below.
 
+## Citation and provenance
 
-## Citation and contact
+Ishita Basu. “Intracranial EEG dataset 1” (doi:10.5281/zenodo.5083120, version 1) and “Intracranial EEG dataset 2” (doi:10.5281/zenodo.5085197, version 1), 2021. Cite both source records and the accompanying publication: bioRxiv doi:10.1101/2020.04.24.059964; Nature Biomedical Engineering doi:10.1038/s41551-021-00804-y.
 
-Ishita Basu. "iEEG during the multi-source interference task (MSIT) with and without stimulation (Basu, Zenodo datasets 1 and 2) - DERIVATIVE". https://zenodo.org/records/5083120. This deposit is a converted from upstream recordings BIDS conversion of that release.
+`DatasetType` is `derivative`. `License` is `CC-BY-4.0`. The Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women’s Hospital) approval and informed consent are retained in `dataset_description.json`.
 
-## Source and licence
-- Zenodo: Ishita Basu, "Intracranial EEG dataset 1" (doi:10.5281/zenodo.5083120) and "Intracranial EEG dataset 2"
-  (doi:10.5281/zenodo.5085197), 2021. Licence stated by both records: "Creative Commons Attribution 4.0 International"
-  (CC-BY-4.0).
-- Record text (dataset 1): "This dataset contains fieldtrip format intracranial EEG data recorded from patients with
-  intractable epilepsy while they performed a multisource interference task (MSIT). Some of the patients received electrical
-  stimulation during some of the MSIT trials. This dataset is used in the publication at:
-  https://www.biorxiv.org/content/10.1101/2020.04.24.059964v1.full". Dataset 2: "All the datasets here have some
-  stimulation during performance of a multisource interference task (MSIT)."
-- The two records hold different runs of the same patients (e.g. P14, P15 and P17 have no-stimulation runs in dataset 1 and
-  stimulation runs in dataset 2), so they are deposited together as one dataset.
+## Source records and converted portions
 
-## Why this is a DERIVATIVE dataset
-The release has only the authors' bipolar re-referenced, trial-aligned FieldTrip structures (6 s trials, -1.999 s to +4.0 s
-around image presentation, 1000 Hz, float64), not the continuous recordings. Consecutive trials overlap in the original
-recording (see `release_recording_time`), so the concatenated runs repeat those overlapping samples. 10 trials
-are entirely NaN in the release (their sampleinfo is NaN too); they are kept as released.
+All 38 `BIPOLFieldTripFormat_*.mat` recording files from Zenodo 5083120 were converted to the 38 corresponding `acq-nostim` or `acq-stim` BrainVision runs below. Its `Behavior_Stim_Subjects.mat` was preserved in `sourcedata/` with its TSV companion and was used as release source material; it is not a separate recording. All 5 `BIPOLFieldTripFormat_*.mat` recording files from Zenodo 5085197 were converted to the 5 `acq-stim` runs below. No source recording file was omitted.
 
-## Contents
-- 21 patients (`sub-PNN` = release `PN`), 43 runs, 8912 trials, 14.85 h of concatenated
-  epochs. In the 24 runs whose `ft_data3.sampleinfo` gives the trial positions, the 10.57 h of epochs cover 6.74 h of
-  distinct recording time once overlaps are merged.
-- `acq-nostim` / `acq-stim` and `run-N` come from the release file names (NoStimN / StimN); patient P20's first no-stimulation
-  run is split in the release into `Blocks12` and `Block3` files (`acq-nostimblocks12`, `acq-nostimblock3`).
-- Channels: bipolar pairs named after the release field ChannelPairNamesBank1/2 (e.g. `LA_01-LA_02`); the release does not give
-  units, so `units` is `n/a`. Channel type is written as SEEG; the release does not say per channel whether a contact is a
-  depth or surface contact. The pair named in the release field `ch_ictal` is noted in channels.tsv.
-- Values: float32 (each value equals the float32 cast of the release float64 value, checked for every trial; the largest
-  relative difference to float64 is in code/conversion_report.json). The release MAT files are kept unchanged in
-  `sourcedata/zenodo-5083120/` and `sourcedata/zenodo-5085197/` (only the MAT text-header creation day set to 01) for full
-  precision, together with every other release field (behaviour matrices, `ParcellationValues`, `TIME1`, etc.).
-- `events.tsv`: one `epoch` row per trial, an `image_onset` row at time zero carrying all columns of the release
-  behaviour/timing table of that file (`TrialAlignedMat1`, else `TrialDet`, else `MatrixBeh`: conditions, conflict,
-  stimulation, NEV times, response), a `response` row at image onset + 'Reaction time NEV' and a `stimulation` row at
-  'Stim onset NEV' when they fall inside the epoch.
-- `sourcedata/zenodo-5083120/Behavior_Stim_Subjects.mat` (+ `.tsv`): the release behaviour table of the stimulation patients.
-- Electrodes: contact names from the pair labels, no coordinates (x, y, z = n/a).
+Zenodo 5083120 (`Intracranial EEG dataset 1`) contributed the non-stimulation MSIT files and the dataset-1 stimulation files for P8–P12 and P14–P15/P17, as named in the inventory. Zenodo 5085197 (`Intracranial EEG dataset 2`) contributed the stimulation MSIT files for P13, P14, P15, and P17. P20’s dataset-1 `Blocks12` and `Block3` files remain two separate converted runs.
 
-## Review notes (Julien Gadonneix report, Oct 2026)
+### Complete sourcedata MAT inventory
 
-Release properties found in Julien Gadonneix's review, checked in this copy and kept as released:
-- P14 NoStim1: the release behaviour header names 35 of its 37 columns, so the columns cannot be assigned; its events.tsv has the
-  `epoch`/`image_onset` rows only (7 columns, no behaviour columns or response rows).
-- P3-P7 code the condition as 0/1 instead of 1/2 as in the other patients (release values kept).
-- P18 NoStim1 holds 135 `stimulation` rows although the file name says no stimulation; P19 NoStim1 has 67 trials with an empty
-  behaviour log; 10 trials in 8 sessions are all NaN (no image onset logged; see above).
+`sourcedata/zenodo-5083120/` (39 files):
 
-## Ethics
+```text
+BIPOLFieldTripFormat_AlignedToImagePresent_P10_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P10_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P10_Stim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P11_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P11_Stim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P12_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P12_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P12_Stim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P14_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P15_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P15_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P16_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P16_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P17_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P18_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P18_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P19_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P19_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P19_NoStim3.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P1_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P1_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P1_NoStim3.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P20_NoStim1_Block3.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P20_NoStim1_Blocks12.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P21_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P21_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P2_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P2_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P3_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P4_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P5_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P6_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P7_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P8_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P8_NoStim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P8_Stim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P9_NoStim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P9_Stim1.mat
+Behavior_Stim_Subjects.mat
+```
 
-Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584).
+`sourcedata/zenodo-5085197/` (5 files):
 
-## Licence and ethics status (2026-12-02)
+```text
+BIPOLFieldTripFormat_AlignedToImagePresent_P13_Stim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P14_Stim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P14_Stim2.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P15_Stim1.mat
+BIPOLFieldTripFormat_AlignedToImagePresent_P17_Stim1.mat
+```
 
-- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
-- Ethics approvals recorded in dataset_description.json: Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584)..
+## Why this is a derivative dataset
 
-## At a glance
+The releases contain bipolar re-referenced, trial-aligned FieldTrip structures: 6-second trials from -1.999 to +4.0 seconds around image presentation, sampled at 1000 Hz as float64. They do not contain continuous recordings. Trials were concatenated in release-file order into BrainVision float32 runs; the source MAT files remain available in `sourcedata/` at full release precision except for the normalized MAT text-header day. Consecutive trials can overlap in release recording time, so concatenated runs repeat those samples. Ten trials are entirely NaN in the release and are retained.
 
-- 21 participant(s); task(s): msit (conversion is converted from upstream recordings; details in Conversion below).
+## Contents and events
+
+- 21 subjects (`sub-P01` through `sub-P21`), 43 recordings, 8,912 trials, and 14.85 hours of concatenated signal.
+- Every recording is sampled at 1000 Hz. Channel type is `SEEG`; channels are bipolar pairs from `ChannelPairNamesBank1/2`, with units and coordinates recorded as `n/a` where the release provides none.
+- `events.tsv` contains 8,912 `epoch` rows, 8,890 `image_onset` rows, 8,378 `response` rows, and 1,258 `stimulation` rows. Image-onset rows carry the available release behavior/timing table columns; response rows use `Reaction time NEV`; stimulation rows use `Stim onset NEV` and `Stim offset NEV` when inside the trial.
+
+### Per-recording channel counts
+
+| Subject/run | Channels | Subject/run | Channels |
+|---|---:|---|---:|
+| P01 nostim-1 | 61 | P01 nostim-2 | 62 |
+| P01 nostim-3 | 61 | P02 nostim-1 | 162 |
+| P02 nostim-2 | 170 | P03 nostim-1 | 74 |
+| P04 nostim-1 | 78 | P05 nostim-1 | 75 |
+| P06 nostim-1 | 89 | P07 nostim-1 | 68 |
+| P08 nostim-1 | 164 | P08 nostim-2 | 164 |
+| P08 stim-1 | 166 | P09 nostim-1 | 156 |
+| P09 stim-1 | 156 | P10 nostim-1 | 173 |
+| P10 nostim-2 | 172 | P10 stim-1 | 143 |
+| P11 nostim-1 | 191 | P11 stim-1 | 173 |
+| P12 nostim-1 | 145 | P12 nostim-2 | 151 |
+| P12 stim-1 | 152 | P13 stim-1 | 182 |
+| P14 nostim-1 | 182 | P14 stim-1 | 154 |
+| P14 stim-2 | 162 | P15 nostim-1 | 205 |
+| P15 nostim-2 | 197 | P15 stim-1 | 190 |
+| P16 nostim-1 | 156 | P16 nostim-2 | 180 |
+| P17 nostim-1 | 209 | P17 stim-1 | 204 |
+| P18 nostim-1 | 172 | P18 nostim-2 | 135 |
+| P19 nostim-1 | 164 | P19 nostim-2 | 164 |
+| P19 nostim-3 | 164 | P20 nostimblock3-1 | 206 |
+| P20 nostimblocks12-1 | 206 | P21 nostim-1 | 133 |
+| P21 nostim-2 | 148 | | |
+
+The run labels preserve the release file names: `NoStimN` becomes `acq-nostim_run-N`, `StimN` becomes `acq-stim_run-N`, and P20’s block suffixes become `acq-nostimblock3` and `acq-nostimblocks12`.
+
+## Conversion
+
+The in-place conversion source is [`code/convert_msit.py`](code/convert_msit.py). It writes BrainVision files, event and channel sidecars, electrode sidecars with unspecified coordinates, and conversion reports. `code/conversion_report.json` records the 43 source-to-run mappings and per-run checks.
+
+## Review notes
+
+- P14 NoStim1 has a release behavior header naming 35 of 37 columns; its events contain only `epoch` and `image_onset` rows.
+- P3–P7 retain the release condition coding of 0/1 rather than 1/2.
+- P18 NoStim1 contains 135 stimulation rows despite its file name; P19 NoStim1 has 67 trials with an empty behavior log.
+- Ten all-NaN trials occur in eight sessions; they have no image-onset log and remain in the converted signal.
+
+## Ethics and license
+
+Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women’s Hospital); informed consent, as reported by Basu et al. (2021). The derivative is released under `CC-BY-4.0`.
+
+## Directory layout
+
+```text
+dataset_description.json                 BIDS derivative metadata, sources, ethics, and license
+README                                    this guide
+CHANGES                                   tab-separated version history header
+LICENSE                                   official CC-BY-4.0 license text
+participants.tsv/.json                   21-subject participant inventory
+task-msit_events.json                    event-column definitions
+code/                                    conversion script, helpers, reports, and path guidance
+sourcedata/zenodo-5083120/               39 source MAT files and Behavior_Stim_Subjects.tsv
+sourcedata/zenodo-5085197/               5 source MAT files
+sub-P01/ ... sub-P21/ieeg/               43 BrainVision runs and iEEG sidecars
+derivatives/neuralreport/                generated validation report artifacts
+```
