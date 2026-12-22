@@ -78,7 +78,7 @@ The releases contain bipolar re-referenced, trial-aligned FieldTrip structures: 
 
 ## Privacy and sourcedata retention
 
-All 44 retained `sourcedata/` `.mat` files—including the 6 largest `>2.2 GB` HDF5 `.mat` files that exceed the automated scanner's per-file read limit—had their 116-byte MAT headers day-normalized to `01` and were exhaustively inspected across 25,169 MATLAB metadata/character datasets via `h5py`/`scipy.io`, confirming zero participant names, dates of birth, clinical recording dates, or patient identifiers. Only two offline 2016 FieldTrip `cfg/callinfo` workstation/analysis logs occur, in `P12_NoStim1` and `P8_Stim1`.
+All 44 retained `sourcedata/` `.mat` files have 116-byte MAT headers day-normalized to `01` and were exhaustively inspected across all MATLAB metadata/character datasets and HDF5 struct fields via `h5py`/`scipy.io`. The residual offline FieldTrip `cfg/callinfo` workstation paths/usernames/hostnames/day-level timestamps, `cfg/version` path/tag metadata, and `cfg/warning` identifier fields in `P12_NoStim1.mat` and `P8_Stim1.mat` were scrubbed in place—leaving zero participant names, patient codes, dates of birth, clinical dates, or workstation paths/identifiers across all 44 files.
 
 ## Contents and events
 

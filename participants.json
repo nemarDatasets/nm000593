@@ -1,4 +1,7 @@
 {
+  "participant_id": {
+    "Description": "BIDS subject identifier (sub-P01 through sub-P21)"
+  },
   "release_id": {
     "Description": "Patient code in the release file names (P<n>)"
   },
