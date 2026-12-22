@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "enriched",
+  "pipeline_stage": "validated",
   "title": "Intracranial EEG dataset 1 and Intracranial EEG dataset 2",
-  "description": "This dataset is a BIDS derivative of intracranial EEG (stereo-EEG) recordings from 21 participants performing the multi-source interference task (MSIT), with and without electrical stimulation. It was built from two Zenodo source records and contains bipolar re-referenced, trial-aligned FieldTrip data (6-second trials around image presentation, 1000 Hz). The data were converted to BrainVision runs with event annotations for image onset, responses and stimulation. The original work concerns closed-loop enhancement and neural decoding of human cognitive control.",
-  "methods_description": "Source releases contained bipolar re-referenced FieldTrip structures of 6-second trials (-1.999 to +4.0 s around image presentation) sampled at 1000 Hz. Trials were concatenated in release-file order into BrainVision float32 runs. Events (epoch, image onset, response, stimulation) and channel/electrode sidecars were generated, and the original MAT files were retained in sourcedata/.",
+  "description": "This dataset is a BIDS derivative of intracranial EEG (stereo-EEG) recordings from 21 participants performing the multi-source interference task (MSIT), with and without electrical stimulation. It is converted from two Zenodo releases and contains bipolar re-referenced, trial-aligned data at 1000 Hz, totaling 43 recordings and 8,912 trials. It supports study of closed-loop enhancement and neural decoding of human cognitive control.",
+  "methods_description": "Source FieldTrip structures contain bipolar re-referenced 6-second trials (-1.999 to +4.0 s around image presentation) sampled at 1000 Hz. Trials were concatenated into BrainVision float32 runs with events for epochs, image onset, responses and stimulation. Original MAT files are retained in sourcedata.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -25,19 +25,12 @@
       "term": "cognitive control"
     },
     {
-      "term": "neural decoding"
-    },
-    {
-      "term": "closed-loop stimulation"
-    },
-    {
       "term": "Electric Stimulation",
       "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
       "value_uri": "http://id.nlm.nih.gov/mesh/D004558"
     },
     {
-      "term": "BIDS derivative"
+      "term": "closed-loop stimulation"
     }
   ],
   "related_identifiers": [
@@ -64,7 +57,7 @@
     {
       "identifier": "10.1101/2020.04.24.059964",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "10.1038/s41551-021-00804-y",
@@ -92,5 +85,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "ee72cbf978a194639d9abc8ce8b8665741be6852cdb6ab4923fde09387af7352"
+  "source_hash": "f841dc81d240f6325739cb7df2d022068d6142c073700d4a47565b7438382bc2"
 }
