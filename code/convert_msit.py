@@ -15,8 +15,8 @@ import h5py
 
 R = os.environ.get("CONVERSION_ROOT", ".")
 W23 = os.environ.get("WORK_DIR", os.path.join(R, "work"))
-sys.path.insert(0, f"{R}/harness")
-from b3w3_common import wjson, wtsv, write_vhdr, scrub_mat_header  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from msit_common import wjson, wtsv, write_vhdr, scrub_mat_header  # noqa: E402
 import mne  # noqa: E402
 
 mne.set_log_level("ERROR")
@@ -705,7 +705,7 @@ if __name__ == "__main__":
     fn = {"dubarry": dubarry, "basu": basu, "seger": seger}[MODE]
     recs, subs, hrs, src_ok = fn()
     os.makedirs(os.path.join(OUT, "code"), exist_ok=True)
-    for f in (os.path.abspath(__file__), os.path.join(R, "harness", "b3w3_common.py")):
+    for f in (os.path.abspath(__file__), os.path.join(os.path.dirname(os.path.abspath(__file__)), "msit_common.py")):
         shutil.copy(f, os.path.join(OUT, "code", os.path.basename(f)))
     json.dump(recs, open(os.path.join(OUT, "code", "conversion_report.json"), "w"), indent=0, default=str)
     ok = all(r["roundtrip_f32"] and r.get("mne_ok", True) for r in recs) and src_ok

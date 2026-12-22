@@ -1,4 +1,6 @@
-# Intracranial EEG dataset 1 and Intracranial EEG dataset 2: iEEG during the multi-source interference task (MSIT) with and without stimulation
+# Intracranial EEG dataset 1 and Intracranial EEG dataset 2
+
+Intracranial EEG (SEEG) during the multi-source interference task (MSIT) with and without electrical stimulation (Basu et al., 2021).
 
 NEMAR BIDS derivative generated from the two registered Zenodo version-1 records. The source records and the converted portions are listed below.
 
@@ -74,13 +76,19 @@ BIPOLFieldTripFormat_AlignedToImagePresent_P17_Stim1.mat
 
 The releases contain bipolar re-referenced, trial-aligned FieldTrip structures: 6-second trials from -1.999 to +4.0 seconds around image presentation, sampled at 1000 Hz as float64. They do not contain continuous recordings. Trials were concatenated in release-file order into BrainVision float32 runs; the source MAT files remain available in `sourcedata/` at full release precision except for the normalized MAT text-header day. Consecutive trials can overlap in release recording time, so concatenated runs repeat those samples. Ten trials are entirely NaN in the release and are retained.
 
+## Privacy and sourcedata retention
+
+All 44 retained `sourcedata/` `.mat` files—including the 6 largest `>2.2 GB` HDF5 `.mat` files that exceed the automated scanner's per-file read limit—had their 116-byte MAT headers day-normalized to `01` and were exhaustively inspected across 25,169 MATLAB metadata/character datasets via `h5py`/`scipy.io`, confirming zero participant names, dates of birth, clinical recording dates, or patient identifiers. Only two offline 2016 FieldTrip `cfg/callinfo` workstation/analysis logs occur, in `P12_NoStim1` and `P8_Stim1`.
+
 ## Contents and events
 
-- 21 subjects (`sub-P01` through `sub-P21`), 43 recordings, 8,912 trials, and 14.85 hours of concatenated signal.
+- 21 subjects (`sub-P01` through `sub-P21`), 0 sessions, 43 recordings, 8,912 trials, and 14.8533 h (14.85 h rounded) of concatenated signal.
 - Every recording is sampled at 1000 Hz. Channel type is `SEEG`; channels are bipolar pairs from `ChannelPairNamesBank1/2`, with units and coordinates recorded as `n/a` where the release provides none.
 - `events.tsv` contains 8,912 `epoch` rows, 8,890 `image_onset` rows, 8,378 `response` rows, and 1,258 `stimulation` rows. Image-onset rows carry the available release behavior/timing table columns; response rows use `Reaction time NEV`; stimulation rows use `Stim onset NEV` and `Stim offset NEV` when inside the trial.
 
 ### Per-recording channel counts
+
+All 43 per-recording channel counts range from 61 to 209.
 
 | Subject/run | Channels | Subject/run | Channels |
 |---|---:|---|---:|

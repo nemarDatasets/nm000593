@@ -1,10 +1,13 @@
-1.0.4	2026-12-20
-  - Gate v3.0 curation: corrected the registered source title, provenance, license, conversion-code name, source inventory, and run/channel documentation.
+1.0.5	2026-12-22
+  - Aligned dataset Name and README heading to the two registered Zenodo dataset titles, renamed helper module to code/msit_common.py, regenerated NeuralReport QC summary, and verified full dataset screening.
 
-1.0.3 2026-12-06
+1.0.4	2026-12-20
+  - Metadata and documentation curation: corrected the registered source title, provenance, license, conversion-code name, source inventory, and run/channel documentation.
+
+1.0.3	2026-12-06
   - events.json: column descriptions added (enrich_events).
 
-1.0.2 2026-12-02
+1.0.2	2026-12-02
   - Enrichment: Name 'Intracranial EEG during the multi-source interference task' -> author title.
   - Enrichment: SourceDatasets DOI bare.
   - Enrichment: README citation section.
@@ -12,7 +15,7 @@
   - Enrichment: README at-a-glance.
   - Version in dataset_description.json set to 1.0.2 (was 1.0.1).
 
-1.0.1 2026-11-25
+1.0.1	2026-11-25
   - Prepare for NEMAR publication: add verified EthicsApprovals, clean dataset Name, and add standard NEMAR BIDS validation workflows.
 
 Unreleased (Oct 2026, review of Julien Gadonneix's 29 Oct 2026 report)
