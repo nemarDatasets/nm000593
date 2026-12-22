@@ -1,3 +1,6 @@
+1.0.6	2026-12-22
+  - Cleaned environment reference in NeuralReport QC summary.
+
 1.0.5	2026-12-22
   - Aligned dataset Name and README heading to the two registered Zenodo dataset titles, renamed helper module to code/msit_common.py, regenerated NeuralReport QC summary, and verified full dataset screening.
 
