@@ -1,5 +1,5 @@
 {
   "iEEGCoordinateSystem": "Other",
   "iEEGCoordinateUnits": "n/a",
-  "iEEGCoordinateSystemDescription": "Contacts named in the release bipolar pair labels; x, y, z = n/a. The release field ParcellationValues (8 values per bipolar channel, no header) is kept unchanged in sourcedata/ and not interpreted here."
+  "iEEGCoordinateSystemDescription": "Contacts named in the release bipolar pair labels; x, y, z = n/a. The release field ParcellationValues (8 values per bipolar channel, no header) is not included here and was not interpreted; it is in the MAT files of the Zenodo records."
 }

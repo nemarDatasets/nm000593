@@ -32,11 +32,11 @@
     },
     {
       "Name": "convert_msit.py",
-      "Description": "Trials concatenated per release file into BrainVision float32 runs; release MAT files kept in sourcedata/ for full float64 precision. Code in code/."
+      "Description": "Trials concatenated per release file into BrainVision float32 runs. Code in code/. The float64 source MAT files are not included here; they are available from the two Zenodo records."
     }
   ],
-  "Version": "1.0.8",
+  "Version": "1.0.9",
   "EthicsApprovals": [
-    "Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women's Hospital); informed consent (Basu et al. 2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y, PMC9056584)."
+    "Informed consent and all other ethical aspects of the study were approved and monitored by the Partners Institutional Review Board."
   ]
 }

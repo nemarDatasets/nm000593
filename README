@@ -1,86 +1,36 @@
 # Intracranial EEG dataset 1 and Intracranial EEG dataset 2
 
-The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
-
 Intracranial EEG (SEEG) during the multi-source interference task (MSIT) with and without electrical stimulation (Basu et al., 2021).
 
-NEMAR BIDS derivative generated from the two registered Zenodo version-1 records. The source records and the converted portions are listed below.
+This is a BIDS derivative of two Zenodo records, both version 1. The original MAT files are not included in this copy; they are available from Zenodo.
+
+## Source
+
+- https://zenodo.org/records/5083120 (doi:10.5281/zenodo.5083120, version 1), "Intracranial EEG dataset 1"
+- https://zenodo.org/records/5085197 (doi:10.5281/zenodo.5085197, version 1), "Intracranial EEG dataset 2"
 
 ## Citation and provenance
 
 Ishita Basu. “Intracranial EEG dataset 1” (doi:10.5281/zenodo.5083120, version 1) and “Intracranial EEG dataset 2” (doi:10.5281/zenodo.5085197, version 1), 2021. Cite both source records and the accompanying publication: bioRxiv doi:10.1101/2020.04.24.059964; Nature Biomedical Engineering doi:10.1038/s41551-021-00804-y.
 
-`DatasetType` is `derivative`. `License` is `CC-BY-4.0`. The Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women’s Hospital) approval and informed consent are retained in `dataset_description.json`.
+`DatasetType` is `derivative`. `License` is `CC-BY-4.0`, as on both Zenodo records.
 
 ## Source records and converted portions
 
-All 38 `BIPOLFieldTripFormat_*.mat` recording files from Zenodo 5083120 were converted to the 38 corresponding `acq-nostim` or `acq-stim` BrainVision runs below. Its `Behavior_Stim_Subjects.mat` was preserved in `sourcedata/` with its TSV companion and was used as release source material; it is not a separate recording. All 5 `BIPOLFieldTripFormat_*.mat` recording files from Zenodo 5085197 were converted to the 5 `acq-stim` runs below. No source recording file was omitted.
+| Zenodo record | Files in the record | Converted here |
+|---|---|---|
+| 5083120 | 39 MAT files: 38 recordings and 1 behavior table | 38 runs: 33 without stimulation in the file name (P1-P12 and P14-P21) and 5 stimulation runs (P8-P12) |
+| 5085197 | 5 MAT files, all recordings | 5 stimulation runs: P13, P14 (two), P15 and P17 |
 
-Zenodo 5083120 (`Intracranial EEG dataset 1`) contributed the non-stimulation MSIT files and the dataset-1 stimulation files for P8–P12 and P14–P15/P17, as named in the inventory. Zenodo 5085197 (`Intracranial EEG dataset 2`) contributed the stimulation MSIT files for P13, P14, P15, and P17. P20’s dataset-1 `Blocks12` and `Block3` files remain two separate converted runs.
-
-### Complete sourcedata MAT inventory
-
-`sourcedata/zenodo-5083120/` (39 files):
-
-```text
-BIPOLFieldTripFormat_AlignedToImagePresent_P10_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P10_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P10_Stim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P11_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P11_Stim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P12_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P12_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P12_Stim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P14_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P15_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P15_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P16_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P16_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P17_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P18_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P18_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P19_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P19_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P19_NoStim3.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P1_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P1_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P1_NoStim3.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P20_NoStim1_Block3.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P20_NoStim1_Blocks12.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P21_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P21_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P2_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P2_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P3_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P4_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P5_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P6_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P7_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P8_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P8_NoStim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P8_Stim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P9_NoStim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P9_Stim1.mat
-Behavior_Stim_Subjects.mat
-```
-
-`sourcedata/zenodo-5085197/` (5 files):
-
-```text
-BIPOLFieldTripFormat_AlignedToImagePresent_P13_Stim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P14_Stim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P14_Stim2.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P15_Stim1.mat
-BIPOLFieldTripFormat_AlignedToImagePresent_P17_Stim1.mat
-```
+Every recording file in the two records was converted, one run per file. The separate behavior table of record 5083120 (`Behavior_Stim_Subjects.mat`) was not converted and is not included. The patient number in a release file name is the subject label here (P1 is `sub-P01`).
 
 ## Why this is a derivative dataset
 
-The releases contain bipolar re-referenced, trial-aligned FieldTrip structures: 6-second trials from -1.999 to +4.0 seconds around image presentation, sampled at 1000 Hz as float64. They do not contain continuous recordings. Trials were concatenated in release-file order into BrainVision float32 runs; the source MAT files remain available in `sourcedata/` at full release precision except for the normalized MAT text-header day. Consecutive trials can overlap in release recording time, so concatenated runs repeat those samples. Ten trials are entirely NaN in the release and are retained.
+The recordings were acquired at 2 kHz (Basu et al., 2021). The released files are already processed: bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz in float64, with 6-second trials from -1.999 to +4.0 seconds around image presentation. They do not contain continuous recordings. Trials were concatenated in release-file order into BrainVision float32 runs. Consecutive trials can overlap in recording time, so the concatenated runs repeat those samples. Ten trials are entirely NaN in the release and are retained.
 
-## Privacy and sourcedata retention
+## Privacy
 
-All 44 retained `sourcedata/` `.mat` files have 116-byte MAT headers day-normalized to `01` and were exhaustively inspected across all MATLAB metadata/character datasets and HDF5 struct fields via `h5py`/`scipy.io`. The residual offline FieldTrip `cfg/callinfo` workstation paths/usernames/hostnames/day-level timestamps, `cfg/version` path/tag metadata, and `cfg/warning` identifier fields in `P12_NoStim1.mat` and `P8_Stim1.mat` were scrubbed in place—leaving zero participant names, patient codes, dates of birth, clinical dates, or workstation paths/identifiers across all 44 files.
+The paper describes the Zenodo files as "Pre-processed and anonymized neural and behavioural data". This copy holds no MAT files, participant names, ages, dates of birth or recording dates. Subjects carry only the patient numbers used in the public release.
 
 ## Contents and events
 
@@ -121,7 +71,7 @@ The run labels preserve the release file names: `NoStimN` becomes `acq-nostim_ru
 
 ## Conversion
 
-The in-place conversion source is [`code/convert_msit.py`](code/convert_msit.py). It writes BrainVision files, event and channel sidecars, electrode sidecars with unspecified coordinates, and conversion reports. `code/conversion_report.json` records the 43 source-to-run mappings and per-run checks.
+The conversion script is [`code/convert_msit.py`](code/convert_msit.py). It writes BrainVision files, event and channel sidecars, electrode sidecars with unspecified coordinates, and conversion reports. `code/conversion_report.json` records the 43 source-to-run mappings and per-run checks.
 
 ## Review notes
 
@@ -132,20 +82,22 @@ The in-place conversion source is [`code/convert_msit.py`](code/convert_msit.py)
 
 ## Ethics and license
 
-Partners Institutional Review Board (Massachusetts General Hospital / Brigham and Women’s Hospital); informed consent, as reported by Basu et al. (2021). The derivative is released under `CC-BY-4.0`.
+Basu et al. (2021, Nature Biomedical Engineering, doi:10.1038/s41551-021-00804-y) state:
+
+> "Informed consent and all other ethical aspects of the study were approved and monitored by the Partners Institutional Review Board."
+
+The derivative is released under `CC-BY-4.0`.
 
 ## Directory layout
 
 ```text
 dataset_description.json                 BIDS derivative metadata, sources, ethics, and license
 README                                    this guide
-CHANGES                                   tab-separated version history header
+CHANGES                                   version history
 LICENSE                                   official CC-BY-4.0 license text
 participants.tsv/.json                   21-subject participant inventory
 task-msit_events.json                    event-column definitions
 code/                                    conversion script, helpers, reports, and path guidance
-sourcedata/zenodo-5083120/               39 source MAT files and Behavior_Stim_Subjects.tsv
-sourcedata/zenodo-5085197/               5 source MAT files
 sub-P01/ ... sub-P21/ieeg/               43 BrainVision runs and iEEG sidecars
 derivatives/neuralreport/                generated validation report artifacts
 ```
