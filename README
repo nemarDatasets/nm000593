@@ -1,5 +1,7 @@
 # Intracranial EEG dataset 1 and Intracranial EEG dataset 2
 
+The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+
 Intracranial EEG (SEEG) during the multi-source interference task (MSIT) with and without electrical stimulation (Basu et al., 2021).
 
 NEMAR BIDS derivative generated from the two registered Zenodo version-1 records. The source records and the converted portions are listed below.

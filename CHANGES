@@ -1,4 +1,5 @@
 1.0.8	2026-12-22
+  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
 	- Scrubbed residual FieldTrip callinfo/version/warning metadata in P12_NoStim1.mat and P8_Stim1.mat in place, added participant_id to participants.json, and updated privacy documentation.
 
 1.0.7	2026-12-22
