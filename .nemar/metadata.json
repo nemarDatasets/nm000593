@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Intracranial EEG dataset 1 and Intracranial EEG dataset 2",
-  "description": "Stereo-EEG (intracranial) recordings from 21 patients performing the multi-source interference task (MSIT), with and without electrical stimulation. This BIDS derivative converts two Zenodo releases of bipolar re-referenced, trial-aligned FieldTrip data (1000 Hz, 6-second trials around image presentation) into BrainVision runs with events and iEEG sidecars. The data accompany a study on closed-loop enhancement and neural decoding of human cognitive control.",
-  "methods_description": "Original recordings were acquired at 2 kHz; the released files are bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz covering -1.999 to +4.0 s around image presentation. Trials were concatenated per release file into BrainVision float32 runs, with events derived from the behavior and timing tables (image onset, response, stimulation).",
+  "title": "Intracranial EEG dataset 1",
+  "description": "Stereo-EEG (intracranial EEG) recordings from 21 patients performing the multi-source interference task (MSIT), with and without electrical stimulation. This BIDS derivative converts two Zenodo records of bipolar re-referenced, trial-aligned data (not continuous recordings; 1000 Hz, 6-second trials around image presentation) into BrainVision runs with events and sidecars. It comprises 43 recordings and 8,912 trials, supporting research on human cognitive control and closed-loop neural stimulation.",
+  "methods_description": "Intracranial SEEG was recorded at 2 kHz during the MSIT, with some runs including electrical stimulation. The released data are bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz. Trials were concatenated per release file into BrainVision float32 runs, with event tables for epochs, image onsets, responses and stimulation.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -84,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "dd315923e2121da8cdb197a3b38196a37bf4f68a88bfd35318781d18b71f574f"
+  "source_hash": "9464f6d2fd729302e32a594fda4413331f8458214631555bf8fbeaa6f1bd46f8"
 }
