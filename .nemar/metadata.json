@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial EEG dataset 1 and Intracranial EEG dataset 2",
-  "description": "This dataset is a BIDS derivative of stereo-EEG (SEEG) recordings from patients performing the multi-source interference task (MSIT), with and without electrical stimulation. It is converted from two Zenodo releases (Intracranial EEG dataset 1 and 2) accompanying a study on closed-loop enhancement and neural decoding of cognitive control. The data comprise bipolar re-referenced, trial-aligned segments around image presentation (1000 Hz) from 21 subjects, concatenated into BrainVision runs with events for image onset, responses, and stimulation.",
-  "methods_description": "Source releases contain bipolar re-referenced FieldTrip structures of 6-second trials (-1.999 to +4.0 s around image presentation) sampled at 1000 Hz. Trials were concatenated per release file into BrainVision float32 runs, with the original MAT files retained in sourcedata/. Events include image onset, response, and stimulation timing.",
+  "description": "Stereo-EEG (intracranial EEG) recordings from 21 patients performing the multi-source interference task (MSIT), with and without electrical stimulation. The dataset is a BIDS derivative of two Zenodo releases containing bipolar re-referenced, trial-aligned FieldTrip structures sampled at 1000 Hz. The data accompany a study on closed-loop enhancement and neural decoding of human cognitive control.",
+  "methods_description": "Bipolar re-referenced SEEG trials, 6 s long (-1.999 to +4.0 s around image presentation) and sampled at 1000 Hz, were taken from the release FieldTrip structures. They were concatenated in release-file order into BrainVision float32 runs, with events for image onset, response and stimulation.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -28,7 +28,9 @@
       "term": "electrical stimulation"
     },
     {
-      "term": "closed-loop stimulation"
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -55,7 +57,7 @@
     {
       "identifier": "10.1101/2020.04.24.059964",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "10.1038/s41551-021-00804-y",
@@ -69,13 +71,12 @@
     "ieeg"
   ],
   "sizes": [
-    "89.69 GB (132 files)"
+    "32.85 GB (89 files)"
   ],
   "formats": [
     ".eeg",
     ".html",
     ".json",
-    ".mat",
     ".md",
     ".py",
     ".tsv",
@@ -83,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "ea0efdc3e038975ae91c7e1e68581d5d0c43927ff83e612f1ae53a0a11c58e7f"
+  "source_hash": "16a7904388f1b997cb491a3441e4764059d22d4f9a62ddd6bcb57eb8720e2a6f"
 }
