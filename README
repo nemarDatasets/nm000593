@@ -78,7 +78,7 @@ The conversion script is [`code/convert_msit.py`](code/convert_msit.py). It writ
 - P14 NoStim1 has a release behavior header naming 35 of 37 columns; its events contain only `epoch` and `image_onset` rows.
 - P3–P7 retain the release condition coding of 0/1 rather than 1/2.
 - P18 NoStim1 contains 135 stimulation rows despite its file name; P19 NoStim1 has 67 trials with an empty behavior log.
-- Ten all-NaN trials occur in eight sessions; they have no image-onset log and remain in the converted signal.
+- Ten all-NaN trials occur in eight recordings; they have no image-onset log and remain in the converted signal.
 
 ## Ethics and license
 

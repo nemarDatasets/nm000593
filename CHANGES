@@ -1,3 +1,8 @@
+1.0.11	2026-12-26
+	- Corrected the comment line of the 43 BrainVision .vhdr headers: the float64 release files are available from Zenodo, not in a sourcedata folder. No signal, marker, channel or event file changed.
+	- README: the all-NaN trials occur in eight recordings (it said sessions).
+	- HowToAcknowledge now cites the journal article as well as the preprint.
+
 1.0.10	2026-12-25
   - Aligned dataset Name and README title with declared upstream Zenodo record title (Intracranial EEG dataset 1); dataset continues to include both Zenodo records 5083120 and 5085197 as documented in SourceDatasets and README.
 1.0.9	2026-12-25
