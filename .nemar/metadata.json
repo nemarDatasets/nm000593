@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Intracranial EEG dataset 1",
-  "description": "Stereo-EEG (SEEG) recordings from 21 patients performing the multi-source interference task (MSIT), with and without electrical stimulation. The dataset is a BIDS derivative of two Zenodo records and contains bipolar re-referenced, trial-aligned data at 1000 Hz, with 43 runs and 8,912 trials. The recordings accompany a study of closed-loop enhancement and neural decoding of cognitive control in humans.",
-  "methods_description": "Original recordings were acquired at 2 kHz with intracranial SEEG electrodes during the MSIT. The released FieldTrip structures are bipolar re-referenced and trial-aligned to image presentation (6-second trials, 1000 Hz). Trials were concatenated per release file into BrainVision float32 runs, with events for image onset, response and stimulation.",
+  "description": "Stereo-EEG (intracranial) recordings from 21 patients performing the multi-source interference task (MSIT), with and without electrical stimulation. This BIDS derivative converts two Zenodo records of bipolar re-referenced, trial-aligned FieldTrip data (1000 Hz, 6-second trials around image presentation) into BrainVision runs with events and sidecars. The data accompany a study on closed-loop enhancement and neural decoding of human cognitive control.",
+  "methods_description": "Recordings were acquired at 2 kHz during the MSIT. The released data were bipolar re-referenced and trial-aligned at 1000 Hz, with trials from -1.999 to +4.0 s around image presentation. Trials were concatenated per release file into BrainVision float32 runs, with event tables covering image onset, response, and stimulation.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -25,12 +25,12 @@
       "term": "cognitive control"
     },
     {
-      "term": "electrical stimulation"
+      "term": "Electric Stimulation",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004558"
     },
     {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
+      "term": "BIDS derivative"
     }
   ],
   "related_identifiers": [
@@ -84,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "999d326b8968ed6b418034269cdab290dc19475e79a6991664e653d0f8ec4dcd"
+  "source_hash": "4c40b3d2fd8630dc799e8abf87d0b1c9c7b6e86f08951a9034132623a3996348"
 }
