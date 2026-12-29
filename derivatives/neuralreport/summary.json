@@ -2,7 +2,7 @@
   "qc_passed": true,
   "generated_at": "2026-12-26T00:23:27+00:00",
   "dataset_id": "nm000593",
-  "dataset_title": "Intracranial EEG during the multi-source interference task (MSIT) with and without electrical brain stimulation",
+  "dataset_title": "Intracranial EEG datasets 1 and 2: multi-source interference task (MSIT) with and without electrical brain stimulation",
   "modality": "ieeg",
   "wrapper_class": "NemarBidsIeeg",
   "tier": "light",
