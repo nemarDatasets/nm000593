@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Intracranial EEG during the multi-source interference task (MSIT) with and without electrical brain stimulation",
-  "description": "A BIDS derivative of two Zenodo records containing intracranial EEG (stereo-EEG) recorded from 21 patients performing the multi-source interference task (MSIT), with and without electrical brain stimulation. The data are bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz, converted into BrainVision runs with events for image onset, response and stimulation. It comprises 43 recordings and 8,912 trials, and accompanies a study of closed-loop enhancement and neural decoding of cognitive control.",
-  "methods_description": "Intracranial EEG (SEEG) was acquired at 2 kHz during the MSIT with and without electrical stimulation. The released files are bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz with 6-second trials around image presentation. Trials were concatenated per release file into BrainVision float32 runs.",
+  "title": "Intracranial EEG datasets 1 and 2: multi-source interference task (MSIT) with and without electrical brain stimulation",
+  "description": "This dataset is a BIDS derivative of two Zenodo records containing intracranial EEG (stereo-EEG) recordings from 21 patients performing the multi-source interference task (MSIT), with and without electrical brain stimulation. The released data are bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz, converted to BrainVision runs with events for image onset, response and stimulation. It comprises 43 recordings and 8,912 trials, supporting research on cognitive control and closed-loop stimulation.",
+  "methods_description": "Recordings were acquired at 2 kHz in patients during the MSIT. The released files are bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz with 6-second trials (-1.999 to +4.0 s around image presentation). Trials were concatenated per release file into BrainVision float32 runs, with events derived from the release behavior and timing tables.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -22,7 +22,7 @@
       "term": "multi-source interference task"
     },
     {
-      "term": "electrical stimulation"
+      "term": "electrical brain stimulation"
     },
     {
       "term": "cognitive control"
@@ -84,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "2e89fc226ec87944740b67fe91408b05092d53b683d96c1377640fbc8a7305e0"
+  "source_hash": "106274d6cbf9ae02c3989c9f915eeb7f7917328c5451633ddd0ff3f143264adf"
 }
