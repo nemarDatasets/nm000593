@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Intracranial EEG dataset 1",
-  "description": "Stereo-EEG (intracranial) recordings from 21 patients performing the multi-source interference task (MSIT), with and without electrical stimulation. This BIDS derivative converts two Zenodo records of bipolar re-referenced, trial-aligned FieldTrip data (1000 Hz, 6-second trials around image presentation) into BrainVision runs with events and sidecars. The data accompany a study on closed-loop enhancement and neural decoding of human cognitive control.",
-  "methods_description": "Recordings were acquired at 2 kHz during the MSIT. The released data were bipolar re-referenced and trial-aligned at 1000 Hz, with trials from -1.999 to +4.0 s around image presentation. Trials were concatenated per release file into BrainVision float32 runs, with event tables covering image onset, response, and stimulation.",
+  "title": "Intracranial EEG during the multi-source interference task (MSIT) with and without electrical brain stimulation",
+  "description": "A BIDS derivative of two Zenodo records containing intracranial EEG (stereo-EEG) recorded from 21 patients performing the multi-source interference task (MSIT), with and without electrical brain stimulation. The data are bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz, converted into BrainVision runs with events for image onset, response and stimulation. It comprises 43 recordings and 8,912 trials, and accompanies a study of closed-loop enhancement and neural decoding of cognitive control.",
+  "methods_description": "Intracranial EEG (SEEG) was acquired at 2 kHz during the MSIT with and without electrical stimulation. The released files are bipolar re-referenced, trial-aligned FieldTrip structures at 1000 Hz with 6-second trials around image presentation. Trials were concatenated per release file into BrainVision float32 runs.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -22,15 +22,15 @@
       "term": "multi-source interference task"
     },
     {
+      "term": "electrical stimulation"
+    },
+    {
       "term": "cognitive control"
     },
     {
-      "term": "Electric Stimulation",
+      "term": "Electroencephalography",
       "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004558"
-    },
-    {
-      "term": "BIDS derivative"
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     }
   ],
   "related_identifiers": [
@@ -71,7 +71,7 @@
     "ieeg"
   ],
   "sizes": [
-    "32.85 GB (132 files)"
+    "29.07 GB (87 files)"
   ],
   "formats": [
     ".eeg",
@@ -84,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "4c40b3d2fd8630dc799e8abf87d0b1c9c7b6e86f08951a9034132623a3996348"
+  "source_hash": "2e89fc226ec87944740b67fe91408b05092d53b683d96c1377640fbc8a7305e0"
 }
