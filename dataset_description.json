@@ -1,5 +1,5 @@
 {
-  "Name": "Intracranial EEG dataset 1",
+  "Name": "Intracranial EEG during the multi-source interference task (MSIT) with and without electrical brain stimulation",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
@@ -35,7 +35,7 @@
       "Description": "Trials concatenated per release file into BrainVision float32 runs. Code in code/. The float64 source MAT files are not included here; they are available from the two Zenodo records."
     }
   ],
-  "Version": "1.0.12",
+  "Version": "1.0.13",
   "EthicsApprovals": [
     "Informed consent and all other ethical aspects of the study were approved and monitored by the Partners Institutional Review Board."
   ]

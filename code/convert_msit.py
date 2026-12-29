@@ -22,7 +22,7 @@ import mne  # noqa: E402
 mne.set_log_level("ERROR")
 MODE, OUT = sys.argv[1], sys.argv[2]
 COLS = ["name", "type", "units", "low_cutoff", "high_cutoff", "sampling_frequency", "reference", "group", "status", "status_description", "description"]
-DATASET_NAME = "Intracranial EEG dataset 1 and Intracranial EEG dataset 2: iEEG during the multi-source interference task (MSIT) with and without stimulation"
+DATASET_NAME = "Intracranial EEG during the multi-source interference task (MSIT) with and without electrical brain stimulation"
 PRIV = "Source records: {rec}. This BIDS dataset is a derivative conversion; see dataset_description.json for provenance and licensing."
 
 

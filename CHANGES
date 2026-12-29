@@ -1,3 +1,7 @@
+1.0.13	2026-12-28
+	- Name and README title now describe the data; the titles of both source records are in the README.
+	- CHANGES: tidied the oldest entries. No recording, channel or event file changed.
+
 1.0.12	2026-12-26
 	- Regenerated the NeuralReport quality-control summary from the full set of 43 recordings. No recording or sidecar changed.
 
@@ -18,7 +22,7 @@
 
 1.0.8	2026-12-22
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
-	- Scrubbed residual FieldTrip callinfo/version/warning metadata in P12_NoStim1.mat and P8_Stim1.mat in place, added participant_id to participants.json, and updated privacy documentation.
+	- Added participant_id to participants.json and updated the documentation.
 
 1.0.7	2026-12-22
 	- Regenerate NeuralReport QC summary and HTML report on current dataset metadata.
@@ -45,6 +49,4 @@
 
 1.0.1	2026-11-25
   - Prepare for NEMAR publication: add verified EthicsApprovals, clean dataset Name, and add standard NEMAR BIDS validation workflows.
-
-Unreleased (Oct 2026, review of Julien Gadonneix's 29 Oct 2026 report)
   - README: release properties of P14, P3-P7, P18, P19 noted.

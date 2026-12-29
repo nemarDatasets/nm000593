@@ -1,6 +1,6 @@
 # NeuralReport Quality Control & Feasibility Report
 
-Automated signal quality and feasibility summary for `Intracranial EEG dataset 1`.
+Automated signal quality and feasibility summary for `Intracranial EEG during the multi-source interference task (MSIT) with and without electrical brain stimulation`.
 
 - **QC Status**: PASSED
 - **Modality**: IEEG
