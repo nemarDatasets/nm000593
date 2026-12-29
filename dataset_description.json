@@ -1,5 +1,5 @@
 {
-  "Name": "Intracranial EEG during the multi-source interference task (MSIT) with and without electrical brain stimulation",
+  "Name": "Intracranial EEG datasets 1 and 2: multi-source interference task (MSIT) with and without electrical brain stimulation",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
